@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>⏳ شمارش معکوس تا ۲۵ دسامبر ۲۰۲۵</title>
+<link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003.1/fonts/webfonts/Vazirmatn-font-face.css" rel="stylesheet" />
+<style>
+  body {
+    background: radial-gradient(circle at top left, #e3f2fd, #bbdefb);
+    font-family: "Vazirmatn", sans-serif;
+    color: #0d47a1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  h1 {
+    font-size: 32px;
+    margin-bottom: 24px;
+    color: #1a237e;
+  }
+  #timer {
+    font-size: 40px;
+    font-weight: 600;
+    background: #ffffffd9;
+    padding: 20px 40px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  }
+  .label {
+    font-size: 18px;
+    color: #1976d2;
+  }
+</style>
+</head>
+<body>
+  <h1>🎄 شمارش معکوس تا ۲۵ دسامبر ۲۰۲۵ 🎅</h1>
+  <div id="timer">در حال محاسبه...</div>
+
+  <script>
+    const targetDate = new Date("December 25, 2025 00:00:00").getTime();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        document.getElementById("timer").innerHTML = "🎉 کریسمس ۲۰۲۵ فرارسید!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").innerHTML = `
+        ${days} روز، ${hours} ساعت، ${minutes} دقیقه و ${seconds} ثانیه
+      `;
+    }
+
+    updateTimer(); // first run
+    setInterval(updateTimer, 1000); // update every second
+  </script>
+</body>
+</html>
